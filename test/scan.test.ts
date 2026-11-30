@@ -17,6 +17,11 @@ describe('scanText: built-in patterns', () => {
     ['jwt', `Authorization: Bearer ${fake.jwt()}`],
     ['url-credentials', `DATABASE_URL=${fake.urlPassword()}`],
     ['generic-secret', `MY_SERVICE_SECRET=${fake.generic()}`],
+    ['twilio-api-key', `TWILIO_SID=${fake.twilio()}`],
+    ['mailgun-api-key', `MAILGUN=${fake.mailgun()}`],
+    ['discord-webhook', `DISCORD_WEBHOOK_URL=${fake.discordWebhook()}`],
+    ['huggingface-token', `HF=${fake.huggingface()}`],
+    ['shopify-token', `SHOPIFY=${fake.shopify()}`],
   ];
   for (const [id, line] of cases) {
     it(`detects ${id}`, () => {
@@ -31,6 +36,41 @@ describe('scanText: built-in patterns', () => {
       assert.ok(p.title.length > 3);
       assert.ok(!seen.has(p.id), p.id);
       seen.add(p.id);
+    }
+  });
+});
+
+describe('scanText: new service patterns stay specific', () => {
+  const near = [
+    // Twilio account SIDs (AC...) are identifiers, not secrets; upper-case hex is not an API key SID.
+    `TWILIO_ACCOUNT_SID=${['A', 'C', '4f9c2a7e1b8d3c6f0a5e9b2d7c4f1a8e'].join('')}`,
+    `X=${['S', 'K', '4F9C2A7E1B8D3C6F0A5E9B2D7C4F1A8E'].join('')}`,
+    // Too short or not hex.
+    `X=${['ke', 'y-', '3e7a9c1f5b2d8e4a'].join('')}`,
+    `X=${['ke', 'y-', 'zz7a9c1f5b2d8e4a6c0f9b3d7a1e5c2b'].join('')}`,
+    // A webhook path without a token, and a non-Discord host.
+    'https://discord.com/api/webhooks/112233445566778899/',
+    `https://example.org/api/webhooks/112233445566778899/${'Qz7Lm2Np8Xr4Vb6Wc0Ze5Hj2Gf4DkT9w'.repeat(2)}`,
+    // Wrong length after the prefix.
+    `X=${['h', 'f_', 'Qz7Lm2Np8Xr4Vb6'].join('')}`,
+    `X=${['shp', 'at_', '9b2d7c4f1a8e3e7a'].join('')}`,
+    `X=${['shp', 'xx_', '9b2d7c4f1a8e3e7a9c1f5b2d8e4a6c0f'].join('')}`,
+  ];
+  for (const line of near) {
+    it(`ignores ${line.slice(0, 40)}`, () => {
+      assert.deepEqual(ids(line), []);
+    });
+  }
+
+  it('detects Discord webhooks on the legacy and canary hosts', () => {
+    const token = fake.discordWebhook();
+    assert.deepEqual(ids(token.replace('discord.com', 'discordapp.com')), ['discord-webhook']);
+    assert.deepEqual(ids(token.replace('discord.com', 'canary.discord.com')), ['discord-webhook']);
+  });
+
+  it('detects every Shopify token kind', () => {
+    for (const kind of ['at', 'ca', 'pa', 'ss']) {
+      assert.deepEqual(ids(`X=${fake.shopify().replace('shpat_', `shp${kind}_`)}`), ['shopify-token']);
     }
   });
 });

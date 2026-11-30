@@ -61,5 +61,16 @@ export const fake = {
       'q7Lm2Np8Xr4Vb6Wc0Ze5',
     ].join('.'),
   generic: () => ['Hq7Lm', 'Z3rT9w', 'Kx81Vb', '4Nc2'].join(''),
+  twilio: () => ['S', 'K', '4f9c2a7e1b8d3c6f', '0a5e9b2d7c4f1a8e'].join(''),
+  mailgun: () => ['ke', 'y-', '3e7a9c1f5b2d8e4a', '6c0f9b3d7a1e5c2b'].join(''),
+  discordWebhook: () =>
+    [
+      'https://discord.com/api/web',
+      'hooks/',
+      '112233445566778899/',
+      'Qz7Lm2Np8Xr4Vb6Wc0Ze5Hj2Gf4DkT9w'.repeat(2),
+    ].join(''),
+  huggingface: () => ['h', 'f_', 'Qz7Lm2Np8Xr4Vb6Wc0Ze5Hj2Gf4DkT9wRa'].join(''),
+  shopify: () => ['shp', 'at_', '9b2d7c4f1a8e3e7a', '9c1f5b2d8e4a6c0f'].join(''),
   urlPassword: () => ['postgres://app:', 'Tr7mQ2xLp9Vz', '@db.internal:5432/app'].join(''),
 };

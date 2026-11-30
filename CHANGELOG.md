@@ -16,6 +16,9 @@ All notable changes to this project are documented here. The format follows
   (`types-outdated`), `--stdout` prints it and `--sort` sorts the keys.
 - Library: `generateDeclarations()`, `rawValueType()`, `DECLARATION_TARGETS` and the `DeclarationOptions` /
   `DeclarationTarget` types.
+- Secret patterns for Twilio API key SIDs (`twilio-api-key`), Mailgun private API keys (`mailgun-api-key`), Discord
+  webhook URLs (`discord-webhook`, including the `discordapp.com`, `ptb.` and `canary.` hosts), Hugging Face access
+  tokens (`huggingface-token`) and Shopify access tokens and shared secrets (`shopify-token`).
 
 ### Fixed
 

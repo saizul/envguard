@@ -88,8 +88,9 @@ that run in CI.
   variables are `string`, not `string | undefined`.
 - **CLI commands** `check`, `example`, `types`, `diff`, `scan`, `doctor` and
   `init`, each with `--format pretty|json|github` and exit codes for CI.
-- **Secret scanning** with 14 built-in patterns (GitHub, GitLab, AWS, Stripe,
-  Slack, Google, npm, SendGrid, Azure, private keys, JWTs, passwords in URLs
+- **Secret scanning** with 19 built-in patterns (GitHub, GitLab, AWS, Stripe,
+  Slack, Google, npm, SendGrid, Twilio, Mailgun, Discord, Hugging Face,
+  Shopify, Azure, private keys, JWTs, passwords in URLs
   and high-entropy values for secret-like names), placeholder detection and
   an allowlist.
 - **Works everywhere**: `parseEnv()` has no file system access, so it runs in
@@ -422,6 +423,11 @@ receive pasted values: `.env.example`, `.env.sample`, `.env.template`,
 | `google-api-key`     | error    | Google API keys                                     |
 | `npm-token`          | error    | npm access tokens                                   |
 | `sendgrid-api-key`   | error    | SendGrid API keys                                   |
+| `twilio-api-key`     | error    | Twilio API key SIDs (`SK` + 32 hex)                 |
+| `mailgun-api-key`    | error    | Mailgun private API keys (`key-` + 32 hex)          |
+| `discord-webhook`    | error    | Discord webhook URLs                                |
+| `huggingface-token`  | error    | Hugging Face access tokens (`hf_`)                  |
+| `shopify-token`      | error    | Shopify access tokens and shared secrets (`shpat_`, `shpca_`, `shppa_`, `shpss_`) |
 | `azure-storage-key`  | error    | Azure storage account keys in connection strings    |
 | `jwt`                | warning  | JSON Web Tokens                                     |
 | `url-credentials`    | warning  | Passwords in URLs (`postgres://user:pass@host`)     |
@@ -756,7 +762,6 @@ self-contained.
 - `envguard check --watch` for development servers
 - Detect `.env` files that are already tracked by git (reading the index)
 - Schema export to JSON Schema
-- More secret patterns (Twilio, Mailgun, Discord, Hugging Face, Shopify)
 - Monorepo mode: run `doctor` and `scan` for every workspace package
 - Plugins loaded from the config file (custom types, patterns and checks)
 

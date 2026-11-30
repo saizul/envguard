@@ -132,6 +132,42 @@ export const builtinPatterns: SecretPattern[] = [
     keywords: ['SG.'],
   },
   {
+    id: 'twilio-api-key',
+    title: 'Twilio API key',
+    regex: /\b(SK[0-9a-f]{32})\b/,
+    severity: 'error',
+    keywords: ['SK'],
+  },
+  {
+    id: 'mailgun-api-key',
+    title: 'Mailgun API key',
+    regex: /\b(key-[0-9a-f]{32})\b/,
+    severity: 'error',
+    keywords: ['key-'],
+  },
+  {
+    id: 'discord-webhook',
+    title: 'Discord webhook URL',
+    regex:
+      /(https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\/\d{17,20}\/[A-Za-z0-9_-]{60,})/,
+    severity: 'error',
+    keywords: ['/api/webhooks/'],
+  },
+  {
+    id: 'huggingface-token',
+    title: 'Hugging Face access token',
+    regex: /\b(hf_[A-Za-z0-9]{34})\b/,
+    severity: 'error',
+    keywords: ['hf_'],
+  },
+  {
+    id: 'shopify-token',
+    title: 'Shopify access token or shared secret',
+    regex: /\b(shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32})\b/,
+    severity: 'error',
+    keywords: ['shpat_', 'shpca_', 'shppa_', 'shpss_'],
+  },
+  {
     id: 'azure-storage-key',
     title: 'Azure storage account key',
     regex: /AccountKey=([A-Za-z0-9+/]{86}==)/,
